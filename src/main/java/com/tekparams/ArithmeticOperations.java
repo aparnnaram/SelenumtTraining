@@ -1,6 +1,8 @@
 package com.tekparams;
 
 public class ArithmeticOperations {
+    //Addition method
+    //To add two numbers and print the result
     public void addition(){
         int a=100;
         int b=200;
@@ -14,8 +16,15 @@ public class ArithmeticOperations {
         int result = a * b;
         System.out.println(result);
     }
+    public void subtraction()
+    {
+        int a = 500,b=300,c;
+        c= a-b;
+        System.out.println("Subtraction result is : " + c);
+    }
     public static void main(String[] args) {
         ArithmeticOperations arithmeticOperations = new ArithmeticOperations();
         arithmeticOperations.addition();
+        arithmeticOperations.subtraction();
     }
 }
