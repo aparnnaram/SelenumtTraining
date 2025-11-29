@@ -1,11 +1,25 @@
 package com.tekparams;
 
 public class ArithmeticOperations {
-    public static void main(String[] args) {
+    //Addition method
+    //To add two numbers and print the result
+    public void addition(){
         int a=100;
         int b=200;
         int c=0;
         c = a + b;
         System.out.println(c);
+    }
+
+    public void subtraction()
+    {
+        int a = 500,b=300,c;
+        c= a-b;
+        System.out.println("Subtraction result is : " + c);
+    }
+    public static void main(String[] args) {
+        ArithmeticOperations arithmeticOperations = new ArithmeticOperations();
+        arithmeticOperations.addition();
+        arithmeticOperations.subtraction();
     }
 }
