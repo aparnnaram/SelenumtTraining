@@ -1,6 +1,8 @@
 package com.tekparams;
 
 public class ArithmeticOperations {
+    //Addition method
+    //To add two numbers and print the result
     public void addition(){
         int a=100;
         int b=200;
