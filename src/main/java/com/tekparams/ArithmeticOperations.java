@@ -4,8 +4,8 @@ public class ArithmeticOperations {
     //Addition method
     //To add two numbers and print the result
     public void addition(){
-        int a=100;
-        int b=200;
+        int a=1000;
+        int b=2000;
         int c=0;
         c = a + b;
         System.out.println(c);
