@@ -10,6 +10,12 @@ public class ArithmeticOperations {
         c = a + b;
         System.out.println(c);
     }
+    public void addition1(){
+        int a = 10;
+        int b = 10;
+        int result = a + b;
+        System.out.println(result);
+    }
     public void multiplication(){
         int a=1-50;
         int b=40;
