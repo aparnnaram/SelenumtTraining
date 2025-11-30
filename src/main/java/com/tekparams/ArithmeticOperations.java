@@ -32,5 +32,6 @@ public class ArithmeticOperations {
         arithmeticOperations.addition();
         arithmeticOperations.subtraction();
 
+
     }
 }
