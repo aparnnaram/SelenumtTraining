@@ -28,6 +28,11 @@ public class ArithmeticOperations {
         c= a-b;
         System.out.println("Subtraction result is : " + c);
     }
+    public void division(){
+        int a= 500 , b=50 ,c;
+        c=a/b;
+        System.out.println("Division result is "+ c);
+    }
     public static void main(String[] args) {
         ArithmeticOperations arithmeticOperations = new ArithmeticOperations();
         arithmeticOperations.addition();
