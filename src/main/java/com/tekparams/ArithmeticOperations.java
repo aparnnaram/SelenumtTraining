@@ -17,7 +17,7 @@ public class ArithmeticOperations {
         System.out.println(result);
     }
     public void multiplication(){
-        int a=1-50;
+        int a=50;
         int b=40;
         int result = a * b;
         System.out.println(result);
