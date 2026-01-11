@@ -1,0 +1,2 @@
+This is an example file created for file handling in Java.
+This content is appended to the existing file.
