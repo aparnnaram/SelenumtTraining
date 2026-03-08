@@ -1,18 +1,27 @@
 package com.selenium.base;
 
+import com.selenium.pageobjects.*;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
+import org.testng.annotations.BeforeClass;
 import org.testng.asserts.SoftAssert;
+
 
 import java.time.Duration;
 
 public class BaseTest {
 
     private WebDriver driver;
-
-
+    public LoginPage loginPage;
+    public DashboardPage dashboardPage;
+    public DropdownListPage dropdownListPage;
+    public GooglePage googlePage;
+    public WindowsAuthentication windowsAuthentication;
+    public String parentWindowHandle;
+    public String parentWindowHandleOne;
+    public String parentWindowHandleTwo;
     public void createDriver(String browser){
         switch(browser){
             case "chrome":
@@ -37,14 +46,20 @@ public class BaseTest {
     public WebDriver getDriver() {
         return driver;
     }
-
-    public void launchApplication(){
-        driver.get("https://acme-test.uipath.com/login");
-        System.out.println("Acme test site is opened");
-    }
     public void closeAcmeTest(){
         driver.quit();
         System.out.println("Acme test site is closed");
+    }
+    @BeforeClass(alwaysRun = true)
+    public void launchApplication(){
+        createDriver("chrome");
+        getDriver().get("https://acme-test.uipath.com/login");
+        System.out.println("Acme test site is opened");
+        loginPage = new LoginPage(getDriver());
+        dashboardPage = new DashboardPage(getDriver());
+        dropdownListPage = new DropdownListPage(getDriver());
+        googlePage = new GooglePage(getDriver());
+        windowsAuthentication = new WindowsAuthentication(getDriver());
     }
 
 

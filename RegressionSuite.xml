@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Regression">
+    <test verbose="2" preserve-order="true"
+          name="C:/Users/Public/Selenium-Java-AI-Aparna/SeleniumJavaAutomation22NOV2025">
+        <classes>
+            <class name="com.selenium.login.LoginTest">
+                <methods>
+                    <include name="loginToAcmeTestApp"/>
+<!--                    <include name="logOutApplication"/>-->
+<!--                    <include name="closeAcmeTestApp"/>-->
+                </methods>
+            </class>
+            <class name="com.selenium.useroptions.ResetTestDataTest">
+                <methods>
+                    <include name="resetTheTestData"/>
+                </methods>
+            </class>
+            <class name="com.selenium.dropdowns.DropDowns">
+                <methods>
+                    <include name="selectDropDownValue"/>
+                    <include name="selectDynamicValueFromDropDown"/>
+                </methods>
+            </class>
+            <class name="com.selenium.windowsauthentication.WindowsAuthentication">
+                <methods>
+                    <include name="openEncodedHerokuopApplicaiton"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>
