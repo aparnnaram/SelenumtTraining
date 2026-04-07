@@ -8,6 +8,7 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
 
 import java.time.Duration;
 
@@ -28,6 +29,9 @@ public class LoginPage extends BaseTest{
     WebElement passwordField;
     @FindBy(xpath="//button[@type='submit']")
     WebElement loginButton;
+    @FindBy(xpath="//strong[text()='These credentials do not match our records.']")
+    WebElement errorMessageElement;
+
 
 //    BaseTest baseTest=new BaseTest();
 
@@ -35,6 +39,7 @@ public class LoginPage extends BaseTest{
         email=driver.findElement(By.id("email"));
 
 //        email=driver.findElement(By.xpath("//input[@name='email']"));
+        email.clear();
         email.sendKeys(emailAddress);
 //        emailField.sendKeys(emailAddress);
 //        System.out.println("Email entered successfully");
@@ -42,6 +47,7 @@ public class LoginPage extends BaseTest{
     public void enterPassword(String pwd){
         password=driver.findElement(By.name("password"));
 //        password=driver.findElement(By.xpath("//input[@class='form-control ' and @name='password']"));
+        password.clear();
         password.sendKeys(pwd);
 //        passwordField.sendKeys(pwd);
 //        System.out.println("Password entered successfully");
@@ -125,5 +131,10 @@ public class LoginPage extends BaseTest{
     public void clickOnLoginCSSUsingTag(WebDriver driver){
         login = driver.findElement(By.cssSelector("button[type='submit']"));
         login.click();
+    }
+    public void validateErrorMessage(){
+        String actualErrorMessage = errorMessageElement.getText();
+        String expectedErrorMessage = "These credentials do not match our records.";
+        Assert.assertEquals(actualErrorMessage,expectedErrorMessage,"Error message validation failed");
     }
 }

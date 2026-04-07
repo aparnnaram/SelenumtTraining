@@ -1,11 +1,11 @@
 package com.selenium.login;
 
-import org.openqa.selenium.WebDriver;
+import com.selenium.listeners.TestListener;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
-import com.selenium.pageobjects.LoginPage;
 import com.selenium.base.BaseTest;
-import com.selenium.pageobjects.DashboardPage;
 
+@Listeners({TestListener.class,com.selenium.listeners.CustomReporter.class})
 public class LoginTest extends BaseTest {
 //    WebDriver driver;
 //    LoginPage loginPage = new LoginPage();
@@ -16,7 +16,7 @@ public class LoginTest extends BaseTest {
 //        this.driver=getDriver();
 //    }
 
-    @Test(priority=1)
+    @Test(priority=1, groups = "RegressionTest")
     public void loginToAcmeTestApp(){
         System.out.println("Login Test Started");
 
@@ -58,4 +58,5 @@ public class LoginTest extends BaseTest {
 ////        driver.close();
 //        getDriver().quit();
 //    }
+
 }

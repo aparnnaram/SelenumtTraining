@@ -2,30 +2,51 @@
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
 <suite name="Regression">
     <test verbose="2" preserve-order="true"
-          name="C:/Users/Public/Selenium-Java-AI-Aparna/SeleniumJavaAutomation22NOV2025">
+          name="All Tests">
+        <groups>
+            <run>
+                <include name="SmokeTest"/>
+            </run>
+        </groups>
         <classes>
             <class name="com.selenium.login.LoginTest">
-                <methods>
-                    <include name="loginToAcmeTestApp"/>
-<!--                    <include name="logOutApplication"/>-->
-<!--                    <include name="closeAcmeTestApp"/>-->
-                </methods>
+<!--                <methods>-->
+<!--                    <include name="loginToAcmeTestApp"/>-->
+<!--&lt;!&ndash;                    <include name="logOutApplication"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                    <include name="closeAcmeTestApp"/>&ndash;&gt;-->
+<!--                </methods>-->
             </class>
             <class name="com.selenium.useroptions.ResetTestDataTest">
-                <methods>
-                    <include name="resetTheTestData"/>
-                </methods>
+<!--                <methods>-->
+<!--                    <include name="resetTheTestData"/>-->
+<!--                </methods>-->
             </class>
             <class name="com.selenium.dropdowns.DropDowns">
-                <methods>
-                    <include name="selectDropDownValue"/>
-                    <include name="selectDynamicValueFromDropDown"/>
-                </methods>
+<!--                <methods>-->
+<!--                    <include name="selectDropDownValue"/>-->
+<!--                    <include name="selectDynamicValueFromDropDown"/>-->
+<!--                </methods>-->
             </class>
             <class name="com.selenium.windowsauthentication.WindowsAuthentication">
-                <methods>
-                    <include name="openEncodedHerokuopApplicaiton"/>
-                </methods>
+<!--                <methods>-->
+<!--                    <include name="openEncodedHerokuopApplicaiton"/>-->
+<!--                </methods>-->
+            </class>
+            <class name="com.selenium.radiobuttons.RadioButtonsTest">
+<!--                <methods>-->
+<!--                    <include name="selectRadioButton"/>-->
+<!--                </methods>-->
+            </class>
+            <class name="com.selenium.checkboxes.CheckBoxes">
+<!--                <methods>-->
+<!--                    <include name="openApplicationForCheckBox"/>-->
+<!--                    <include name="selectCheckboxOption"/>-->
+<!--                </methods>-->
+            </class>
+            <class name="com.selenium.datadriventesting.DataDrivenLoginTest">
+<!--                <methods>-->
+<!--                    <include name="loginTest"/>-->
+<!--                </methods>-->
             </class>
         </classes>
     </test>

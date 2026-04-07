@@ -17,5 +17,4 @@ public class WindowsAuthentication extends BaseTest {
             String url = "https://" + username + ":" + password + "@the-internet.herokuapp.com/basic_auth";
             driver.get(url);
         }
-
 }

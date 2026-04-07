@@ -22,6 +22,10 @@ public class BaseTest {
     public String parentWindowHandle;
     public String parentWindowHandleOne;
     public String parentWindowHandleTwo;
+    public RadioButtonsPage radioButtonsPage;
+    public CheckboxPage checkboxPage;
+    public ActionsPage actionsPage;
+
     public void createDriver(String browser){
         switch(browser){
             case "chrome":
@@ -60,6 +64,9 @@ public class BaseTest {
         dropdownListPage = new DropdownListPage(getDriver());
         googlePage = new GooglePage(getDriver());
         windowsAuthentication = new WindowsAuthentication(getDriver());
+        radioButtonsPage = new RadioButtonsPage(getDriver());
+        checkboxPage = new CheckboxPage(getDriver());
+        actionsPage = new ActionsPage(getDriver());
     }
 
 
