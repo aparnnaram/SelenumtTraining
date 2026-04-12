@@ -10,6 +10,8 @@ import org.testng.ITestContext;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
 import com.aventstack.extentreports.MediaEntityBuilder;
+import io.qameta.allure.Allure;
+import io.qameta.allure.Step;
 
 public class TestListener implements ITestListener {
 
@@ -29,7 +31,11 @@ public class TestListener implements ITestListener {
         ExtentTestManager.createTest(methodName);
 
         ExtentTestManager.getTest().log(Status.INFO, "Test execution started");
-
+        
+        // Add custom log message to Allure Report
+        String testStartMessage = "Test Started: " + className + "." + methodName;
+        Allure.step(testStartMessage);
+        Allure.addDescription("Package: " + packageName + "\nClass: " + className + "\nMethod: " + methodName);
     }
 
     @Override
@@ -46,6 +52,12 @@ public class TestListener implements ITestListener {
         }
 
         ExtentTestManager.getTest().log(Status.INFO, "Execution completed successfully");
+        
+        // Add custom log message to Allure Report
+        String testSuccessMessage = "✓ Test Passed: " + result.getName();
+        Allure.step(testSuccessMessage);
+        Allure.addDescription("Test Status: PASSED\nExecution Time: " + 
+                             (result.getEndMillis() - result.getStartMillis()) + " ms");
     }
 
 
@@ -72,6 +84,13 @@ public class TestListener implements ITestListener {
         } catch (Exception e) {
             ExtentTestManager.getTest().fail("Screenshot could not be attached");
         }
+        
+        // Add custom log message to Allure Report
+        String failureMessage = "✗ Test Failed: " + result.getName();
+        Allure.step(failureMessage);
+        String exceptionMessage = result.getThrowable() != null ? result.getThrowable().getMessage() : "No error message";
+        Allure.addDescription("Test Status: FAILED\nError: " + exceptionMessage + 
+                             "\nExecution Time: " + (result.getEndMillis() - result.getStartMillis()) + " ms");
     }
 
     @Override
@@ -92,6 +111,12 @@ public class TestListener implements ITestListener {
         } catch (Exception e) {
             ExtentTestManager.getTest().skip("Screenshot could not be attached");
         }
+        
+        // Add custom log message to Allure Report
+        String skipMessage = "⊘ Test Skipped: " + result.getName();
+        Allure.step(skipMessage);
+        String skipReason = result.getThrowable() != null ? result.getThrowable().getMessage() : "No skip reason provided";
+        Allure.addDescription("Test Status: SKIPPED\nReason: " + skipReason);
     }
     @Override
     public void onFinish(ITestContext context) {
