@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="RegressionSuite" parallel="tests" thread-count="2">
+    <test verbose="2" preserve-order="true"
+          name="Smoke Tests">
+        <groups>
+            <run>
+                <include name="SmokeTest"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.selenium.actionsdemo.DragAndDropDemoTest">
+                <methods>
+                    <include name="openApplicationForDragAndDrop"/>
+                    <include name="performDragAndDrop"/>
+                </methods>
+            </class>
+            <class name="com.selenium.actionsdemo.KeyboardDemoTest">
+                <methods>
+                    <include name="openAppllicationForActionsDemo"/>
+                    <include name="performKeyboardActions"/>
+                </methods>
+            </class>
+            <class name="com.selenium.checkboxes.CheckBoxes">
+                <methods>
+                    <include name="openApplicationForCheckBox"/>
+                    <include name="selectCheckboxOption"/>
+                </methods>
+            </class>
+            <class name="com.selenium.datadriventesting.DataDrivenLoginTest">
+                <methods>
+                    <include name="loginTest"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+    <test verbose="2" preserve-order="true"
+          name="Regression Tests">
+        <groups>
+            <run>
+                <include name="RegressionTest"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.selenium.dropdowns.DropDowns">
+                <methods>
+                    <include name="selectDropDownValue"/>
+                    <include name="selectDynamicValueFromDropDown"/>
+                </methods>
+            </class>
+            <class name="com.selenium.login.LoginTest">
+                <methods>
+                    <include name="loginToAcmeTestApp"/>
+                    <include name="logOutApplication"/>
+                    <include name="closeAcmeTestApp"/>
+                </methods>
+            </class>
+            <class name="com.selenium.radiobuttons.RadioButtonsTest">
+                <methods>
+                    <include name="selectRadioButton"/>
+                </methods>
+            </class>
+            <class name="com.selenium.useroptions.ResetTestDataTest">
+                <methods>
+                    <include name="resetTheTestData"/>
+                </methods>
+            </class>
+            <class name="com.selenium.windowsauthentication.WindowsAuthentication">
+                <methods>
+                    <include name="openEncodedHerokuopApplicaiton"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

@@ -10,7 +10,7 @@ import org.testng.annotations.Test;
 @Listeners({TestListener.class,com.selenium.listeners.CustomReporter.class})
 public class DataDrivenLoginTest extends BaseTest {
 
-    @Test(priority = 1, dataProvider = "loginTestDataUsingExcel",groups = "RegressionTest")
+    @Test(priority = 1, groups = "SmokeTest",dataProvider = "loginTestDataUsingExcel")
     public void loginTest(String email, String password, String expectedResult){
         if(expectedResult.equals("valid")) {
             loginPage.enterEmail(email);

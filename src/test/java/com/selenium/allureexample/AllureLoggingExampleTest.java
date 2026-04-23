@@ -16,7 +16,7 @@ import org.testng.annotations.Test;
 @Story("Custom Log Messages in Allure Report")
 public class AllureLoggingExampleTest extends BaseTest {
 
-    @Test(priority = 1, groups = "SmokeTest")
+    @Test(priority = 1)
     @Description("Example test demonstrating different types of logging")
     @Severity(SeverityLevel.NORMAL)
     public void demonstrateLoggingSteps() {
@@ -37,7 +37,7 @@ public class AllureLoggingExampleTest extends BaseTest {
         AllureLogger.logSuccess("User successfully logged in");
     }
 
-    @Test(priority = 2, groups = "SmokeTest")
+    @Test(priority = 2)
     @Description("Example test for data-driven testing with logging")
     @Severity(SeverityLevel.NORMAL)
     public void demonstrateDataDrivenLogging() {
@@ -53,7 +53,7 @@ public class AllureLoggingExampleTest extends BaseTest {
         AllureLogger.logSuccess("Data validation completed successfully");
     }
 
-    @Test(priority = 3, groups = "SmokeTest")
+    @Test(priority = 3)
     @Description("Example test demonstrating assertion logging")
     @Severity(SeverityLevel.NORMAL)
     public void demonstrateAssertionLogging() {
@@ -71,7 +71,7 @@ public class AllureLoggingExampleTest extends BaseTest {
         AllureLogger.logSuccess("All assertions passed");
     }
 
-    @Test(priority = 4, groups = "SmokeTest")
+    @Test(priority = 4)
     @Description("Example test demonstrating navigation and wait logging")
     @Severity(SeverityLevel.NORMAL)
     public void demonstrateNavigationAndWaitLogging() {
@@ -86,7 +86,7 @@ public class AllureLoggingExampleTest extends BaseTest {
         AllureLogger.logSuccess("Navigation and wait operations completed");
     }
 
-    @Test(priority = 5, groups = "SmokeTest")
+    @Test(priority = 5)
     @Description("Example test demonstrating warning and error logging")
     @Severity(SeverityLevel.NORMAL)
     public void demonstrateWarningAndErrorLogging() {
@@ -102,7 +102,7 @@ public class AllureLoggingExampleTest extends BaseTest {
         AllureLogger.logSuccess("Test completed with warnings but no errors");
     }
 
-    @Test(priority = 6, groups = "SmokeTest")
+    @Test(priority = 6)
     @Description("Example test demonstrating verification logging")
     @Severity(SeverityLevel.NORMAL)
     public void demonstrateVerificationLogging() {
@@ -120,7 +120,7 @@ public class AllureLoggingExampleTest extends BaseTest {
         AllureLogger.logSuccess("All verifications completed successfully");
     }
 
-    @Test(priority = 7, groups = "SmokeTest")
+    @Test(priority = 7)
     @Description("Example test demonstrating screenshot logging")
     @Severity(SeverityLevel.NORMAL)
     public void demonstrateScreenshotLogging() {
@@ -137,7 +137,7 @@ public class AllureLoggingExampleTest extends BaseTest {
         AllureLogger.logSuccess("Screenshot logging completed");
     }
 
-    @Test(priority = 8, groups = "SmokeTest")
+    @Test(priority = 8)
     @Description("Example test demonstrating complete workflow logging")
     @Severity(SeverityLevel.NORMAL)
     public void demonstrateCompleteWorkflowLogging() {
