@@ -13,6 +13,8 @@ import java.util.List;
 
 public class DropdownListPage extends BaseTest {
     WebDriver driver;
+    public String parentWindowHandle;
+    public String parentWindowHandleOne;
     public DropdownListPage(WebDriver driver){
         this.driver = driver;
         PageFactory.initElements(driver,this);
